@@ -1,0 +1,91 @@
+/* 1. Configuração Global e Layout Lado a Lado */
+body {
+    margin: 0;
+    padding: 40px;
+    box-sizing: border-box;
+    background: #0b1325; /* Fundo azul bem escuro idêntico ao da primeira imagem */
+    display: flex;
+    justify-content: flex-start; /* Menu fixado na esquerda */
+    align-items: flex-start;     /* Alinha o topo do menu com o topo do poema */
+    min-height: 100vh;
+    gap: 80px; /* Distância confortável entre o menu e o poema */
+}
+
+/* 2. O Menu Lateral (Cápsula Vertical) */
+.navbar {
+    position: relative;
+    padding: 25px 15px; 
+    background: rgba(255, 255, 255, 0.03); /* Fundo translúcido sutil */
+    border-radius: 30px; /* Bordas arredondadas estilo cápsula */
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Borda fina discreta */
+    width: 160px; 
+    flex-shrink: 0; /* Impede o menu de amassar em telas menores */
+}
+
+/* 3. A Lista de Itens */
+.navbar ul {
+    position: relative;
+    display: flex;
+    flex-direction: column; /* Alinhamento vertical */
+    list-style: none;
+    gap: 15px; /* Controla o espaçamento entre os botões */
+    padding: 0;
+    margin: 0;
+}
+
+/* 4. Os Links/Textos do Menu */
+.navbar ul li a {
+    position: relative;
+    display: block;
+    padding: 12px 10px;
+    color: #b3c5ef; /* Cor cinza-azulada elegante para os itens inativos */
+    text-decoration: none;
+    font-family: sans-serif;
+    font-weight: 500;
+    text-transform: capitalize;
+    text-align: center;
+    z-index: 2; /* Garante que o texto fique por cima do indicador azul */
+    transition: color 0.3s;
+}
+
+/* Cor do texto quando o mouse estiver em cima */
+.navbar ul li a:hover {
+    color: #ffffff;
+}
+
+/* 5. A Pílula Azul Animada (CORRIGIDA) */
+.navbar .indicator {
+    position: absolute;
+    left: 10px;   /* Ajustado para abraçar os links perfeitamente */
+    right: 10px;
+    border-radius: 20px; /* Bordas arredondadas iguais à da imagem original */
+    background: linear-gradient(45deg, #22c1c3, #2d98da); /* Degradê azul original */
+    z-index: 1; /* Fica atrás do texto */
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1); /* Deslize suave */
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 0 15px rgba(45, 152, 218, 0.6); /* Brilho neon azul */
+    border: none; /* Remove qualquer borda branca indesejada */
+}
+
+/* 6. Área do Poema (Visual Máquina de Escrever) */
+.poema-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: flex-start;
+    padding-top: 15px;
+}
+
+.poema {
+    color: #ffffff; /* Texto totalmente branco para leitura perfeita */
+    font-family: 'Courier New', Courier, monospace; 
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 600px;
+}
+
+.poema p {
+    margin: 0 0 30px 0; /* Separação perfeita entre as estrofes */
+}
